@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BludFood - Pesan Makanan Kantin</title>
+  <link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+  <!-- Header Bar -->
+  <header class="app-header">
+    <a href="/" class="brand-area" id="brandContainer">
+      <img src="/assets/logo.png" alt="BludFood Logo" class="brand-logo" id="brandLogo">
+      <span class="brand-name" id="brandName">BludFood</span>
+    </a>
+
+    <div class="header-search">
+      <input type="text" id="searchInput" class="search-input" placeholder="Cari makanan....." autocomplete="off">
+    </div>
+
+    <a href="/penjual" class="nav-link">Halaman Penjual</a>
+  </header>
+
+  <!-- Main Wrapper (Left: Menu, Right: Keranjang) -->
+  <main class="main-wrapper">
+    <!-- Content Section -->
+    <section class="content-area">
+      <div class="content-inner">
+        <!-- Category Tabs -->
+        <nav class="category-tabs" id="categoryTabs">
+          <!-- Dynamically populated or default tabs -->
+        </nav>
+
+        <!-- Menu Container -->
+        <div id="menuContainer">
+          <!-- Menu sections per category or single list -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Cart Panel -->
+    <aside class="cart-panel">
+      <h2 class="panel-title">Keranjang</h2>
+
+      <div class="cart-items-list" id="cartList">
+        <div class="cart-empty-state">Keranjang masih kosong</div>
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-field-group">
+          <label for="studentNameInput" class="field-label">Nama dan Kelas</label>
+          <input type="text" id="studentNameInput" class="cart-input" placeholder="Contoh: Abdy, Kelas 8">
+          <span class="error-hint" id="nameErrorHint">Nama dan Kelas wajib diisi!</span>
+        </div>
+
+        <div class="cart-total-row">
+          <span class="total-label">Total</span>
+          <span class="total-amount" id="totalAmount">Rp. 0</span>
+        </div>
+
+        <button type="button" class="btn-primary" id="btnOrder">Pesan Sekarang</button>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

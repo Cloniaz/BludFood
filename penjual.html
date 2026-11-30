@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Halaman Penjual - BludFood</title>
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/seller.css">
+</head>
+<body>
+  <!-- Header Bar -->
+  <header class="app-header">
+    <div class="brand-area">
+      <span class="brand-name" style="font-size: 26px; font-weight: 800; color: var(--color-primary);">Halaman Penjual</span>
+    </div>
+
+    <div class="header-search">
+      <input type="text" id="sellerSearchInput" class="search-input" placeholder="Cari makanan....." autocomplete="off">
+    </div>
+
+    <a href="/" class="nav-link">Balik ke Home</a>
+  </header>
+
+  <!-- Main Wrapper (Left: Table Daftar Menu, Right: Form Tambah/Ubah Menu) -->
+  <main class="main-wrapper">
+    <!-- Left Section: Table -->
+    <section class="content-area" style="background-color: #ffffff;">
+      <div class="content-inner" style="max-width: 100%;">
+        <h2 class="section-title">Daftar Menu</h2>
+
+        <div class="seller-table-container">
+          <table class="seller-table" id="sellerMenuTable">
+            <thead>
+              <tr>
+                <th style="width: 28%;">Makanan</th>
+                <th style="width: 20%;">Kategori</th>
+                <th style="width: 22%;">Harga</th>
+                <th style="width: 15%;">Status</th>
+                <th style="width: 15%; text-align: center;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="sellerTableBody">
+              <!-- Dynamically populated rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Panel: Form Tambah Menu Baru / Ubah Menu -->
+    <aside class="seller-panel">
+      <h2 class="panel-title" id="formTitle">Tambah Menu Baru</h2>
+
+      <form id="menuForm" class="seller-form" enctype="multipart/form-data">
+        <input type="hidden" id="editMenuId" value="">
+
+        <div class="form-group">
+          <label for="inputNama">Nama Menu</label>
+          <input type="text" id="inputNama" name="nama" class="form-input" required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label for="selectKategori">Kategori</label>
+          <select id="selectKategori" name="kategori" class="form-select">
+            <option value="Makanan">Makanan</option>
+            <option value="Minuman">Minuman</option>
+            <option value="Camilan">Camilan</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inputHarga">Harga (rp)</label>
+          <input type="number" id="inputHarga" name="harga" class="form-input" required min="100" step="100">
+        </div>
+
+        <div class="form-options-row">
+          <div class="form-group" style="flex: 1;">
+            <label for="inputDiskon">Diskon (%)</label>
+            <input type="number" id="inputDiskon" name="diskon" class="form-input" min="0" max="90" placeholder="0">
+          </div>
+          <div style="flex: 1; padding-top: 24px;">
+            <label class="checkbox-option">
+              <input type="checkbox" id="checkLaris" name="laris" value="1">
+              <span>Paling Laris!</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Foto Menu</label>
+          <div class="upload-box" id="uploadDropzone">
+            <input type="file" id="fileFoto" name="foto" accept="image/*" style="display: none;">
+            <img id="uploadPreview" class="upload-preview" alt="Preview Foto">
+            <div class="upload-placeholder" id="uploadPlaceholder">
+              Upload Image
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="btnSubmitForm" style="margin-top: 10px;">
+          Tambahkan
+        </button>
+
+        <button type="button" class="btn-form-cancel" id="btnCancelEdit" style="display: none;">
+          Batalkan Edit
+        </button>
+      </form>
+    </aside>
+  </main>
+
+  <script type="module" src="/js/penjual.js"></script>
+</body>
+</html>

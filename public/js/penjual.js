@@ -138,6 +138,7 @@ function startEdit(item) {
   inputHarga.value = item.harga;
   inputDiskon.value = item.diskon || 0;
   checkLaris.checked = !!item.laris;
+  uploadedDataUrl = item.foto || '';
 
   formTitle.textContent = 'Ubah Menu';
   btnSubmitForm.textContent = 'Simpan Perubahan';
@@ -160,6 +161,7 @@ function startEdit(item) {
 function resetForm() {
   menuForm.reset();
   editMenuId.value = '';
+  uploadedDataUrl = '';
   formTitle.textContent = 'Tambah Menu Baru';
   btnSubmitForm.textContent = 'Tambahkan';
   btnCancelEdit.style.display = 'none';
@@ -168,6 +170,8 @@ function resetForm() {
   uploadPlaceholder.style.display = 'block';
   fileFoto.value = '';
 }
+
+let uploadedDataUrl = '';
 
 // Upload Image Dropzone Interaction
 uploadDropzone.addEventListener('click', () => {
@@ -184,7 +188,8 @@ fileFoto.addEventListener('change', (e) => {
     }
     const reader = new FileReader();
     reader.onload = (event) => {
-      uploadPreview.src = event.target.result;
+      uploadedDataUrl = event.target.result;
+      uploadPreview.src = uploadedDataUrl;
       uploadPreview.style.display = 'block';
       uploadPlaceholder.style.display = 'none';
     };
@@ -212,30 +217,28 @@ menuForm.addEventListener('submit', async (e) => {
     return;
   }
 
-  const formData = new FormData();
-  formData.append('nama', nama);
-  formData.append('kategori', kategori);
-  formData.append('harga', harga);
-  formData.append('diskon', diskon);
-  formData.append('laris', laris);
-
-  if (fileFoto.files[0]) {
-    formData.append('foto', fileFoto.files[0]);
-  }
+  const payload = {
+    nama,
+    kategori,
+    harga,
+    diskon,
+    laris,
+    foto: uploadedDataUrl
+  };
 
   const pin = getAdminPin();
   btnSubmitForm.disabled = true;
 
   try {
     if (isEditing) {
-      const updated = await updateMenu(editMenuId.value, formData, pin);
+      const updated = await updateMenu(editMenuId.value, payload, pin);
       const index = menuList.findIndex(m => m.id == updated.id);
       if (index !== -1) {
         menuList[index] = updated;
       }
       alert('Menu berhasil diperbarui!');
     } else {
-      const created = await createMenu(formData, pin);
+      const created = await createMenu(payload, pin);
       menuList.push(created);
       alert('Menu baru berhasil ditambahkan!');
     }

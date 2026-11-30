@@ -1,76 +1,45 @@
-# BludFood - Aplikasi Pemesanan Makanan Kantin Sekolah
+# BludFood - Aplikasi Pemesanan Makanan Kantin Sekolah (Vercel Ready)
 
-Aplikasi web pemesanan makanan kantin sekolah responsif dan cepat berbasis **Node.js + Express + SQLite** (`node:sqlite`) dan front-end **Vanilla JavaScript (ES Modules)** tanpa framework atau dependensi CDN eksternal.
+Aplikasi web pemesanan makanan kantin sekolah responsif, modern, dan **siap langsung di-deploy ke Vercel tanpa konfigurasi database server!**
 
 ---
 
-## 🚀 Cara Menjalankan
+## 🚀 Cara Deploy ke Vercel
 
-### 1. Prasyarat
-- Node.js versi 22+ (mendukung modul bawaan `node:sqlite`).
+1. **Deploy via GitHub / Git**:
+   - Push repository ini ke GitHub / GitLab.
+   - Buka dashboard [Vercel](https://vercel.com) -> **Add New Project**.
+   - Pilih repository Anda dan klik **Deploy**.
+   - Vercel akan otomatis membaca berkas `vercel.json` dan menyajikan website secara instan!
 
-### 2. Instalasi Dependensi
+2. **Deploy via Vercel CLI**:
+   ```bash
+   npx vercel
+   ```
+
+---
+
+## 💻 Cara Menjalankan Secara Lokal
+
 ```bash
-npm install
-```
-
-### 3. Inisialisasi Database (Seed Data Awal)
-Perintah ini akan mengisi 8 menu awal (Mie Goreng, Nasi Goreng, Ayam Geprek, Bakso, Es Teh, Jus Jeruk, Risol, Pisang Goreng) dengan diskon dan badge laris:
-```bash
-npm run seed
-```
-
-### 4. Menjalankan Server
-```bash
+# Jalankan server lokal
 npm start
 ```
-Buka browser di:
-- **Halaman Utama (Siswa)**: [http://localhost:3000](http://localhost:3000)
-- **Halaman Penjual (Admin/Kantin)**: [http://localhost:3000/penjual](http://localhost:3000/penjual)
-
-Untuk mode development (hot-reload):
-```bash
-npm run dev
-```
-
-### 5. Menjalankan Pengujian Otomatis
-```bash
-npm test
-```
+Buka browser:
+- 🏠 **Halaman Siswa (Pesan Makanan):** [http://localhost:3000](http://localhost:3000)
+- 🛠️ **Halaman Penjual (Admin Kantin):** [http://localhost:3000/penjual](http://localhost:3000/penjual)
 
 ---
 
-## ⚙️ Panduan Kustomisasi Pemilik
+## ✨ Fitur & Arsitektur Tanpa Database Server
 
-### 1. Mengganti Nama Brand & Nomor WhatsApp
-Buka berkas `public/js/config.js`:
-```javascript
-export const CONFIG = {
-  brandName: 'BludFood',             // Nama kantin
-  waNumber: '62895321617010',        // Nomor WhatsApp tujuan format internasional tanpa +
-  ...
-};
-```
+Website ini telah disesuaikan agar **tidak bergantung pada SQLite/server backend**, sehingga 100% aman dan kompatibel dengan hosting statis / serverless Vercel:
 
-### 2. Mengganti Logo Brand
-- Letakkan file gambar logo Anda di `public/assets/logo.png`, atau
-- Jika ingin mengganti nama/path file, ubah `logoPath: '/assets/logo.png'` di `public/js/config.js`.
-- Jika `logoPath: ''` dikosongkan, tampilan otomatis menampilkan teks nama brand.
-
-### 3. Mengganti Pola Latar (Pattern)
-- Ganti berkas gambar di `public/assets/pattern.png`.
-- Pola latar otomatis diterapkan secara lembut di latar belakang daftar menu halaman utama.
-
-### 4. Mengganti / Mengunggah Foto Menu
-- Unggah foto langsung melalui formulir di **Halaman Penjual** (`/penjual`) pada kotak "Upload Image".
-- Berkas tersimpan di `public/uploads/` dengan batas ukuran maksimal 2 MB (format JPG, PNG, WebP, GIF).
-- Jika menu tidak memiliki foto, sistem menampilkan ikon placeholder bentuk geometris khas BludFood (`/assets/placeholder.svg`).
-
-### 5. Mengatur PIN Penjual (Admin Protection)
-Buka berkas `.env`:
-```env
-ADMIN_PIN=1234
-```
-- Operasi tulis (Tambah, Ubah, Hapus, dan Centang Habis) pada Halaman Penjual dilindungi oleh PIN ini.
-- Saat pertama kali melakukan aksi di halaman penjual, browser akan meminta PIN sekali per sesi.
-- Jika `ADMIN_PIN=` dikosongkan di `.env`, proteksi PIN dinonaktifkan secara otomatis.
+1. **Data Menu Tetap Lengkap**:
+   - Menu awal default (Mie Goreng, Nasi Goreng, Ayam Geprek, Bakso, Es Teh, Jus Jeruk, Risol, Pisang Goreng) sudah tersimpan di `js/api.js`.
+   - Foto menu lengkap dengan badge diskon (*15% Off*) dan badge miring (*Paling Laris!*).
+2. **Fitur Halaman Penjual Tetap Aktif**:
+   - Menambah menu baru, mengedit menu, menghapus menu, dan centang status **Habis** tetap berfungsi penuh menggunakan penyimpanan `localStorage` di browser.
+   - Unggah foto di formulir penjual mendukung upload gambar langsung (Base64) tanpa memerlukan folder storage backend.
+3. **Pemesanan WhatsApp & Keranjang**:
+   - Keranjang belanja real-time, kalkulasi otomatis, dan tombol "Pesan Sekarang" yang langsung membuka WhatsApp dengan format pesan resmi ke `62895321617010`.
