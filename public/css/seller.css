@@ -1,0 +1,227 @@
+/* ==========================================================================
+   Halaman Penjual CSS Styling
+   Preserves hal. 2 design: table layout, form panel, upload box.
+   ========================================================================== */
+
+.seller-table-container {
+  padding: 8px 0;
+  overflow-x: auto;
+}
+
+.seller-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.seller-table th {
+  color: #64748b;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px 14px;
+  border-bottom: 2px solid #94a3b8;
+}
+
+.seller-table td {
+  padding: 14px 14px;
+  font-size: 14px;
+  color: #1e293b;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+}
+
+.seller-table tr:hover td {
+  background-color: rgba(40, 102, 196, 0.03);
+}
+
+/* Status checkbox custom */
+.status-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  color: #0f172a;
+}
+
+.status-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+/* Row Action Buttons (Edit & Hapus) */
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-action-edit {
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: var(--color-primary);
+  padding: 5px 12px;
+  border-radius: var(--radius-oval);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-speed);
+}
+
+.btn-action-edit:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary);
+}
+
+.btn-action-delete {
+  background-color: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #e11d48;
+  padding: 5px 12px;
+  border-radius: var(--radius-oval);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-speed);
+}
+
+.btn-action-delete:hover {
+  background-color: #e11d48;
+  color: #ffffff;
+  border-color: #e11d48;
+}
+
+/* Seller Right Panel (Form) */
+.seller-panel {
+  width: 380px;
+  background-color: var(--bg-panel);
+  border-left: 1px solid var(--border-panel);
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 63px;
+  height: calc(100vh - 63px);
+  overflow-y: auto;
+}
+
+.seller-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.form-input, .form-select {
+  width: 100%;
+  padding: 10px 18px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.form-input:focus, .form-select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(40, 102, 196, 0.2);
+}
+
+/* Upload Image Dropzone/Box */
+.upload-box {
+  width: 100%;
+  height: 125px;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  color: #64748b;
+  font-weight: 700;
+  font-size: 15px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--transition-speed), background-color var(--transition-speed);
+}
+
+.upload-box:hover {
+  border-color: var(--color-primary);
+  background-color: #f8fafc;
+}
+
+.upload-preview {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.upload-placeholder {
+  pointer-events: none;
+  text-align: center;
+}
+
+.form-options-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.checkbox-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+}
+
+.btn-form-cancel {
+  background-color: transparent;
+  color: #64748b;
+  border: none;
+  padding: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-align: center;
+}
+
+.btn-form-cancel:hover {
+  color: #0f172a;
+}
+
+@media (max-width: 860px) {
+  .seller-panel {
+    width: 100%;
+    height: auto;
+    position: static;
+    border-left: none;
+    border-top: 1px solid var(--border-panel);
+  }
+}
